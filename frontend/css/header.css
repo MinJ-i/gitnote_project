@@ -1,0 +1,217 @@
+/* header.css - Dashboard 스타일 적용 */
+
+/* Dashboard CSS 변수 상속 */
+:root {
+    --brand-color: #f55600;
+    --brand-color-light: #ff7a2f;
+    --brand-color-dark: #d94a00;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-body: #fafbfc;
+    --text-primary: #2d3748;
+    --text-secondary: #718096;
+    --text-muted: #a0aec0;
+    
+    /* 헤더 전용 변수 */
+    --header-bg: var(--bg-primary);
+    --header-text: var(--text-primary);
+    --header-text-hover: var(--brand-color);
+    --header-shadow: rgba(0, 0, 0, 0.05);
+    --header-border: #e5e7eb;
+    --header-hover-bg: rgba(245, 86, 0, 0.08);
+    --header-user-hover: var(--bg-secondary);
+}
+
+[data-theme="dark"] {
+    --bg-primary: #1a202c;
+    --bg-secondary: #2d3748;
+    --bg-body: #111827;
+    --text-primary: #f7fafc;
+    --text-secondary: #cbd5e0;
+    --text-muted: #a0aec0;
+    
+    /* 헤더 전용 변수 */
+    --header-bg: var(--bg-primary);
+    --header-text: var(--text-primary);
+    --header-text-hover: var(--brand-color-light);
+    --header-shadow: rgba(0, 0, 0, 0.3);
+    --header-border: #4a5568;
+    --header-hover-bg: rgba(255, 122, 47, 0.15);
+    --header-user-hover: var(--bg-secondary);
+}
+
+/* body 스타일은 style.css에서 통합 관리하므로 제거 */
+
+.app-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 24px;
+    align-items: center;
+    padding: 0 24px;
+    height: 64px;
+    background-color: var(--header-bg);
+    box-shadow: 0 4px 12px var(--header-shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 로고 섹션 */
+.logo-section {
+    display: flex;
+    align-items: center;
+}
+
+.logo-section a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.header-logo {
+    height: 36px;
+    width: auto;
+    transition: transform 0.2s ease;
+}
+
+.header-logo:hover {
+    transform: scale(1.05);
+}
+
+/* 중앙 네비게이션 메뉴 */
+.nav-menu {
+    display: flex;
+    gap: 10px;
+    justify-self: center;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--header-text);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--header-text-hover);
+    background-color: var(--header-hover-bg);
+    transform: translateY(-1px);
+}
+
+.nav-link.active {
+    color: var(--brand-color);
+    font-weight: 600;
+}
+
+.nav-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+}
+
+/* 오른쪽 사용자 영역 */
+.user-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-self: end;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 20px;
+    transition: background-color 0.2s ease;
+}
+
+.user-profile:hover {
+    background-color: var(--header-user-hover);
+}
+
+.user-profile .username {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--header-text);
+}
+
+/* === [중요 수정] 아이콘 틀 === */
+.user-icon {
+    width: 36px;
+    height: 36px;
+    /* 배경이 있을 경우를 대비 */
+    background: linear-gradient(135deg, var(--header-border), var(--header-user-hover));
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* 🚨 핵심: 이미지가 둥근 원 밖으로 넘치지 않게 자름 */
+    overflow: hidden;
+    flex-shrink: 0; /* 화면이 줄어들어도 찌그러지지 않게 고정 */
+    transition: background 0.3s ease;
+}
+
+/* === [중요 수정] 틀 안의 이미지 강제 축소 === */
+.user-icon img,
+.user-icon svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 비율 유지하며 꽉 채우기 */
+    display: block; /* 하단 빈 공간 제거 */
+}
+
+/* 구분선 제거 (dashboard 스타일과 일치) */
+
+/* 로그아웃 버튼 */
+.logout-btn {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--header-text);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.logout-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    margin-right: 6px;
+    opacity: 0.7;
+}
+
+.logout-btn:hover {
+    color: #fa5252;
+    background-color: rgba(250, 82, 82, 0.08);
+}
+
+/* 반응형 디자인 - Dashboard 스타일과 일치 */
+@media (max-width: 768px) {
+    .app-header {
+        grid-template-columns: auto 1fr;
+        gap: 12px;
+    }
+
+    .nav-menu {
+        display: none;
+    }
+}
